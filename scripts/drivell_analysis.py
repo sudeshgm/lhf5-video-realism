@@ -3,7 +3,7 @@ Primary protocol frozen (DINOv3-S/16, drop-pos10, joint z-sum, no dedupe)."""
 import sys, os, glob, json, numpy as np
 from scipy.stats import spearmanr, kendalltau
 sys.path.insert(0, "src"); from stall import STALL, extract, auroc_ci; from baselines import frechet, dino_clip_vec, FrechetRef
-E = "./data/enc"; C = "./data/feats"; BB = "dinov3_s16"; OUT = "results/block7"; os.makedirs(OUT, exist_ok=True)
+E = "./data/enc"; C = "./data/feats"; BB = "dinov3_s16"; OUT = "results/drivell"; os.makedirs(OUT, exist_ok=True)
 GENS = ["magicdrive", "drivedreamer2", "opendwm", "xscene", "dreamforge", "dist4d"]
 WL = {"magicdrive": 222.00, "dreamforge": 189.76, "drivedreamer2": 127.07, "opendwm": 90.42, "dist4d": 58.08, "xscene": 179.74}
 g = lambda d: sorted(glob.glob(os.path.join(d, "*.mp4")))

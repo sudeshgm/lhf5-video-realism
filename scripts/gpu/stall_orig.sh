@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Block 7b GPU job (Azure T4, conda env azureml_py38, existing HF login with DINOv3 access). Self-contained and nohup-safe.
-# Re-executes itself under nohup, logs to ~/stall_orig_gpu.log, writes results/block7b/vitl_full.json, then tries git push.
+# Re-executes itself under nohup, logs to ~/stall_orig_gpu.log, writes results/stall_original/vitl_full.json, then tries git push.
 # Full n=150 gt vs 6 gen0 generators, ViT-L/16:
 #   (a) STALL-original exact (CLS, VATEX whitening + calibration, max/min, percentile avg)
 #   (b) STALL-original with IN-DOMAIN whitening/calibration on fit_resampled 500 (= gate baseline)
@@ -32,12 +32,12 @@ rm -rf $W/use; pick $W/fit_500/fit_resampled $W/use/fit_resampled; for a in "${!
 export STALL_DIR=$W/STALL STALL_CACHE=$W/feats; G="magicdrive dreamforge xscene drivedreamer2 opendwm dist4d"
 python -m src.stall_orig.extract --cache $W/feats --model facebook/dinov3-vitl16-pretrain-lvd1689m --tag vitl16 $W/use/fit_resampled $W/use/gt $(for g in $G; do echo $W/use/$g; done)
 python -m src.stall_orig.patch_cells --model facebook/dinov3-vitl16-pretrain-lvd1689m --tag vitl16 --fit $W/use/fit_resampled --real $W/use/gt \
-  --gen $(for g in $G; do echo $W/use/$g; done) --out results/block7b/vitl_patch_cells.json
-OUTF=results/block7b/vitl_full.json; [ "$LIMIT" != 0 ] && OUTF=results/block7b/vitl_dryrun_L$LIMIT.json
-B7B_OUT=$OUTF python scripts/b7b_score.py vitl_full
+  --gen $(for g in $G; do echo $W/use/$g; done) --out results/stall_original/vitl_patch_cells.json
+OUTF=results/stall_original/vitl_full.json; [ "$LIMIT" != 0 ] && OUTF=results/stall_original/vitl_dryrun_L$LIMIT.json
+B7B_OUT=$OUTF python scripts/stall_original_score.py vitl_full
 echo "== $(date) DONE -> $OUTF"
 if [ "$LIMIT" = 0 ] && [ -z "${NO_PUSH:-}" ]; then
-  git add $OUTF results/block7b/vitl_patch_cells.json && git -c user.name=lhf5-azure -c user.email=lhf5@azure.local commit -qm "Block 7b: ViT-L full STALL-original + in-domain + patch cells (Azure T4)" \
+  git add $OUTF results/stall_original/vitl_patch_cells.json && git -c user.name=lhf5-azure -c user.email=lhf5@azure.local commit -qm "Block 7b: ViT-L full STALL-original + in-domain + patch cells (Azure T4)" \
    && git pull --rebase -q && git push -q && echo "PUSHED $(git rev-parse --short HEAD)" \
    || { echo "git push failed. Paste everything between the markers back to the CPU side:"; echo "=====JSON BEGIN====="; cat $OUTF; echo "=====JSON END====="; }
 fi

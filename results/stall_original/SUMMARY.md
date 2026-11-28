@@ -37,4 +37,4 @@ ViT-S/16: 0.42 s/frame (550 clips, ~62 min). ViT-L/16: 1.5 s/frame unloaded and 
 
 ## GPU command (Azure T4, after `hf auth login` with DINOv3 access)
 `cd ~/lhf5-video-realism && git pull && bash scripts/gpu/stall_orig.sh`
-The fit clips come from the existing `scripts/azure/lhf5_fit_500.tar` on the VM. The worldbench gen0/gt clips are public and are re-downloaded at revision 63217f2 and re-encoded with `scripts/reencode.sh`, so no transfer from the box is needed. Output: `results/block7b/vitl_full.json`.
+The fit clips come from the existing `scripts/azure/lhf5_fit_500.tar` on the VM. The worldbench gen0/gt clips are public and are re-downloaded at revision 63217f2 and re-encoded with `scripts/reencode.sh`, so no transfer from the box is needed. Output: `results/stall_original/vitl_full.json`.

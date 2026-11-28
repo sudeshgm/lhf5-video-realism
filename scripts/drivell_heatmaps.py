@@ -27,4 +27,4 @@ for gen in ["magicdrive", "drivedreamer2", "opendwm", "xscene", "dreamforge", "d
     fig.suptitle(f"{gen}: top-3 joint-scoring clips (DINOv3-S/16 primary protocol; per-patch mean over 15 frames / 14 deltas)", fontsize=10)
     fig.tight_layout(); fn = f"{OUT}/heatmap_top3_{gen}.png"; fig.savefig(fn, dpi=90); plt.close(fig)
     out[gen] = {"file": fn, "clips": [os.path.basename(ps[i]) for i in top], "joint": [round(float(S[i]), 3) for i in top]}; print(gen, out[gen], flush=True)
-json.dump(out, open("results/block7/heatmaps.json", "w"), indent=1)
+json.dump(out, open("results/drivell/heatmaps.json", "w"), indent=1)

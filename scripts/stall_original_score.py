@@ -10,7 +10,7 @@ from sklearn.metrics import roc_auc_score
 SD = os.environ.get("STALL_DIR", "./STALL"); sys.path.insert(0, SD + "/src"); from whitening_transform import WhiteningTransform
 import torch
 FVD = {"magicdrive": 222.00, "dreamforge": 189.76, "xscene": 179.74, "drivedreamer2": 127.07, "opendwm": 90.42, "dist4d": 58.08}
-GENS = list(FVD); C = os.environ.get("STALL_CACHE", "./data/feats/stall_orig"); OUT = "results/block7b"
+GENS = list(FVD); C = os.environ.get("STALL_CACHE", "./data/feats/stall_orig"); OUT = "results/stall_original"
 VATEX = np.load(SD + "/precomputed/stall_params_vatex_dino_v3.npz")
 def ll(z): return -0.5 * (z.shape[-1] * np.log(2 * np.pi) + (z ** 2).sum(-1))
 def l2(x): n = np.linalg.norm(x, axis=-1, keepdims=True); return x / np.where(n == 0, 1, n)
