@@ -3,7 +3,7 @@ final-norm patch tokens, registers dropped; n=150/arm, full fit_resampled 500). 
 (a) pmean = mean-pooled patch tokens per frame, (b) patch = token-level: whiten 384-d tokens (and L2-normalised token deltas),
 frame/pair log-lik = mean over 196 tokens. Whitening + calibration = in-domain fit (in-sample). agg {maxmin, mean}, d10 {F,T}."""
 import glob, json, os, sys, numpy as np
-sys.path.insert(0, "scripts"); from b7b_score import fitW, ll, l2, AG, GENS, FVD, OUT
+sys.path.insert(0, "scripts"); from stall_original_score import fitW, ll, l2, AG, GENS, FVD, OUT
 from sklearn.metrics import roc_auc_score; from scipy.stats import spearmanr
 RAW = os.environ.get("DELTA") == "raw"  # DELTA=raw: un-normalised deltas (as in DriveLL) instead of STALL L2-normalised
 dn = (lambda d: d) if RAW else l2
